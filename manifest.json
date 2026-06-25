@@ -1,0 +1,12 @@
+{
+  "name": "Smart To-Do Reminder App",
+  "short_name": "To-Do Reminder",
+  "description": "A smart to-do list app with reminders, alarms, notes, repeat tasks, dark mode, and local storage.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#667eea",
+  "theme_color": "#667eea",
+  "orientation": "portrait-primary",
+  "icons": []
+}

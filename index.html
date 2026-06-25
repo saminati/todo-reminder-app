@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Smart To-Do Reminder App</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+
+  <meta name="theme-color" content="#667eea" />
+  <meta name="description" content="Smart To-Do Reminder App with alarms, notes, repeat tasks, dark mode, and PWA support." />
+</head>
+<body>
+
+<div class="app">
+  <div id="loginSection" class="card login-card">
+    <h1>Smart To-Do Reminder App</h1>
+    <p>Manage tasks, notes, reminders, alarms, and repeat schedules.</p>
+    <input type="text" id="usernameInput" placeholder="Enter your name" />
+    <button id="loginBtn">Login</button>
+  </div>
+
+  <div id="todoSection" class="card hidden">
+    <div class="top-bar">
+      <div>
+        <h1>✅ To-Do Reminder</h1>
+        <p id="welcomeText"></p>
+      </div>
+      <button id="darkModeBtn">🌙</button>
+    </div>
+
+    <div class="dashboard">
+      <div class="stat"><h3 id="totalTasks">0</h3><p>Total</p></div>
+      <div class="stat"><h3 id="pendingTasks">0</h3><p>Pending</p></div>
+      <div class="stat"><h3 id="completedTasks">0</h3><p>Completed</p></div>
+    </div>
+
+    <div class="progress-box">
+      <p>Progress</p>
+      <div class="progress-bar">
+        <div id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="task-form">
+      <select id="taskTemplate">
+        <option value="">📋 Choose Task Template...</option>
+
+        <optgroup label="🛒 Shopping">
+          <option>🛒 Shopping</option>
+          <option>🥬 Grocery Shopping</option>
+          <option>🎁 Buy Gifts</option>
+          <option>👕 Buy Clothes</option>
+        </optgroup>
+
+        <optgroup label="💳 Bills">
+          <option>💡 Pay Electric Bill</option>
+          <option>💧 Pay Water Bill</option>
+          <option>🏠 Mortgage Payment</option>
+          <option>📱 Pay Phone Bill</option>
+          <option>📶 Pay Internet Bill</option>
+        </optgroup>
+
+        <optgroup label="🏥 Health">
+          <option>🩺 Doctor Appointment</option>
+          <option>🦷 Dentist Appointment</option>
+          <option>💊 Pick Up Prescription</option>
+        </optgroup>
+
+        <optgroup label="🎓 School">
+          <option>📚 Homework</option>
+          <option>📝 Assignment</option>
+          <option>📄 Exam</option>
+          <option>📑 Test</option>
+          <option>🎓 Graduation</option>
+        </optgroup>
+
+        <optgroup label="🚗 Vehicle">
+          <option>🛢️ Oil Change</option>
+          <option>🔧 Service Car</option>
+          <option>⛽ Fill Gas Tank</option>
+        </optgroup>
+
+        <optgroup label="❤️ Family">
+          <option>👨‍👩‍👧 Visit Family</option>
+          <option>🎂 Birthday Party</option>
+        </optgroup>
+      </select>
+
+      <input type="text" id="taskInput" placeholder="Enter task" />
+      <textarea id="notesInput" placeholder="Add notes..."></textarea>
+
+      <select id="categoryInput">
+        <option value="Personal">Personal</option>
+        <option value="School">School</option>
+        <option value="Work">Work</option>
+        <option value="Bills">Bills</option>
+        <option value="Health">Health</option>
+        <option value="Vehicle">Vehicle</option>
+        <option value="Important">Important</option>
+      </select>
+
+      <select id="priorityInput">
+        <option value="Low">Low Priority</option>
+        <option value="Medium">Medium Priority</option>
+        <option value="High">High Priority</option>
+      </select>
+
+      <input type="date" id="dueDateInput" />
+
+      <div class="time-picker">
+        <select id="hourInput"></select>
+        <select id="minuteInput"></select>
+        <select id="ampmInput">
+          <option value="AM">AM</option>
+          <option value="PM">PM</option>
+        </select>
+      </div>
+
+      <select id="repeatInput">
+        <option value="None">No Repeat</option>
+        <option value="Daily">Repeat Daily</option>
+        <option value="Weekly">Repeat Weekly</option>
+        <option value="Monthly">Repeat Monthly</option>
+      </select>
+
+      <select id="soundInput">
+        <option value="alarm">Alarm Clock</option>
+        <option value="beep">Beep</option>
+        <option value="bell">Bell</option>
+      </select>
+
+      <label class="check-row">
+        <input type="checkbox" id="favoriteInput" />
+        ⭐ Mark as Favorite / Important
+      </label>
+
+      <button id="addTaskBtn">Add Task</button>
+      <button id="notificationBtn" type="button">Enable Browser Notifications</button>
+    </div>
+
+    <div class="filters">
+      <input type="text" id="searchInput" placeholder="Search tasks..." />
+
+      <select id="filterCategory">
+        <option value="All">All Categories</option>
+        <option value="Personal">Personal</option>
+        <option value="School">School</option>
+        <option value="Work">Work</option>
+        <option value="Bills">Bills</option>
+        <option value="Health">Health</option>
+        <option value="Vehicle">Vehicle</option>
+        <option value="Important">Important</option>
+      </select>
+
+      <select id="filterStatus">
+        <option value="All">All Tasks</option>
+        <option value="Pending">Pending</option>
+        <option value="Completed">Completed</option>
+        <option value="Favorite">Favorites</option>
+      </select>
+    </div>
+
+    <ul id="taskList"></ul>
+
+    <button id="logoutBtn" class="logout-btn">Logout</button>
+  </div>
+</div>
+
+<div id="alarmPopup" class="alarm-popup hidden">
+  <div class="alarm-box">
+    <h2>⏰ Reminder</h2>
+    <p id="alarmTaskText"></p>
+
+    <div class="alarm-buttons">
+      <button id="stopAlarmBtn">Stop Alarm</button>
+      <button id="snooze5Btn">Snooze 5 Min</button>
+      <button id="snooze10Btn">Snooze 10 Min</button>
+      <button id="snooze15Btn">Snooze 15 Min</button>
+    </div>
+  </div>
+</div>
+
+<audio id="alarmSound" preload="auto" loop></audio>
+
+<script src="script.js"></script>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+  }
+</script>
+
+</body>
+</html>
