@@ -35,12 +35,39 @@ body {
   text-align: center;
 }
 
-input, select, textarea, button {
+input,
+select,
+textarea,
+button {
   width: 100%;
   padding: 13px;
   border-radius: 10px;
   border: 1px solid #ccc;
-  font-size: 15px;
+  font-size: 16px;
+}
+
+/* iPhone date/time fix */
+input[type="date"],
+input[type="time"] {
+  min-height: 50px;
+  background: #ffffff;
+  color: #111827;
+  border: 2px solid #667eea;
+  appearance: auto;
+  -webkit-appearance: auto;
+}
+
+input[type="date"]:focus,
+input[type="time"]:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 8px rgba(79, 70, 229, 0.35);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 1;
 }
 
 textarea {
@@ -298,6 +325,13 @@ li {
   background: #333;
   color: white;
   border: 1px solid #555;
+}
+
+.dark input[type="date"],
+.dark input[type="time"] {
+  background: #333;
+  color: white;
+  border: 2px solid #667eea;
 }
 
 .dark li,
